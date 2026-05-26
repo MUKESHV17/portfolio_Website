@@ -1,0 +1,1022 @@
+/* 
+========================================================================
+   STYLE.CSS - WEEK 1 PORTFOLIO ASSIGNMENT FOR MUKESH V
+   DESCRIPTION: Modern, clean, responsive light-themed portfolio styles.
+   FEATURES: Glassmorphic navbar, CSS-only responsive burger, Timeline,
+             Interactive Skills cards, Beautiful Contact form.
+   RESTRICTIONS: 100% Pure CSS3. No Bootstrap, Tailwind, or Javascript.
+========================================================================
+*/
+
+/* 
+   1. GOOGLE FONTS IMPORT
+   We import 'Plus Jakarta Sans' for a modern, crisp, premium look.
+   It provides excellent geometric shape and professional readability.
+*/
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* 
+   2. DESIGN TOKENS (CSS VARIABLES)
+   Using variables makes the theme easily maintainable and highly organized.
+*/
+:root {
+  /* Brand Accent Colors */
+  --primary-color: #4f46e5;       /* Premium Indigo */
+  --primary-light: #818cf8;       /* Light Indigo for subtle borders/glows */
+  --primary-hover: #4338ca;       /* Dark Indigo for hover/active states */
+  --secondary-color: #0ea5e9;     /* Deep Cyan / Accent Blue */
+  --secondary-hover: #0284c7;
+
+  /* Theme Backgrounds */
+  --bg-color: #f8fafc;            /* Soft Slate for section backgrounds */
+  --card-bg: #ffffff;             /* Pure white background for modules */
+  --border-color: #e2e8f0;        /* Sleek dividers and borders */
+
+  /* Text Color Hierarchy */
+  --text-primary: #1e293b;        /* Slate-800 for headers & strong content */
+  --text-secondary: #475569;      /* Slate-600 for body paragraphs & labels */
+  --text-muted: #64748b;          /* Slate-500 for small details & dates */
+
+  /* Structural Shapes */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+
+  /* Shadow Elevators */
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 25px -5px rgba(79, 70, 229, 0.08), 0 8px 10px -6px rgba(79, 70, 229, 0.08);
+
+  /* Performance Transitions */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* 
+   3. GLOBAL STYLES & RESET
+   Ensures consistent render across various modern web browsers.
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* Modern native smooth scrolling when clicking nav anchors */
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Container limits to center contents and avoid overstretching on ultrawide screens */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+
+/* 
+   4. STICKY GLASSMORPHIC NAVBAR
+   Utilizes modern backdrop filters for an immersive blurred-glass look.
+*/
+header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 1000;
+  transition: var(--transition-smooth);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.25rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo span {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition-smooth);
+  position: relative;
+  padding: 0.25rem 0;
+}
+
+.nav-links a:hover {
+  color: var(--primary-color);
+}
+
+/* Dynamic hover underline effect using pure CSS pseudo-element */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary-color);
+  transition: var(--transition-smooth);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* 
+   5. PURE CSS RESPONSIVE BURGER MENU
+   Leverages hidden checkbox and sibling selectors (~).
+   This avoids JavaScript entirely while providing a highly functional hamburger menu.
+*/
+.menu-toggle {
+  display: none;
+}
+
+.menu-icon {
+  display: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 1001;
+}
+
+.menu-icon span {
+  display: block;
+  width: 24px;
+  height: 3px;
+  background-color: var(--text-primary);
+  border-radius: 3px;
+  transition: var(--transition-smooth);
+}
+
+/* 
+   6. HERO SECTION
+   Beautiful split grid that positions bio contents and profile image.
+*/
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+  background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.06), transparent 50%),
+              radial-gradient(circle at bottom left, rgba(14, 165, 233, 0.06), transparent 50%);
+}
+
+.hero-content {
+  flex: 1.1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Stylish tag for professional status */
+.hero-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.5rem 1.25rem;
+  background-color: rgba(79, 70, 229, 0.08);
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 0.8rem;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border: 1px solid rgba(79, 70, 229, 0.15);
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.hero-title span {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.hero-desc {
+  font-size: 1.125rem;
+  color: var(--text-muted);
+  max-width: 580px;
+  line-height: 1.7;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+/* Modern Button System */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border: 2px solid var(--primary-color);
+  box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.3);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px 0 rgba(79, 70, 229, 0.45);
+}
+
+.btn-secondary {
+  border: 2px solid var(--border-color);
+  color: var(--text-secondary);
+  background-color: transparent;
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: translateY(-3px);
+  background-color: rgba(79, 70, 229, 0.02);
+}
+
+.hero-image {
+  flex: 0.9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Floating Profile Ring & Avatar Details */
+.profile-container {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  border: 2.5px dashed var(--primary-color);
+  animation: rotate-ring 60s linear infinite;
+  opacity: 0.8;
+}
+
+.profile-ring-inner {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--secondary-color);
+  opacity: 0.4;
+}
+
+.profile-img {
+  width: 275px;
+  height: 275px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 8px solid #ffffff;
+  box-shadow: var(--shadow-lg);
+  z-index: 2;
+  transition: var(--transition-smooth);
+}
+
+.profile-img:hover {
+  transform: scale(1.04) rotate(1deg);
+}
+
+@keyframes rotate-ring {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 
+   7. GENERIC SECTION WRAPPER & HEADINGS
+   Establishes clean separation and standardized headers.
+*/
+.section-title-wrapper {
+  text-align: center;
+  margin-bottom: 4.5rem;
+}
+
+.section-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 4px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 2px;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 1rem;
+}
+
+.bg-light {
+  background-color: var(--bg-color);
+}
+
+/* 
+   8. EDUCATION TIMELINE
+   Implements a beautiful modern timeline layout using flexbox alignments.
+*/
+.education-timeline {
+  max-width: 850px;
+  margin: 0 auto;
+  position: relative;
+  padding-left: 2.5rem;
+  border-left: 3px solid var(--border-color);
+}
+
+.education-item {
+  position: relative;
+  margin-bottom: 3.5rem;
+}
+
+.education-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Timeline vertical pin point */
+.education-dot {
+  position: absolute;
+  left: -3.22rem;
+  top: 0.4rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 4px solid var(--primary-color);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+}
+
+.education-item:hover .education-dot {
+  background-color: var(--primary-color);
+  transform: scale(1.25);
+  box-shadow: 0 0 0 6px rgba(79, 70, 229, 0.15);
+}
+
+.education-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 2.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+}
+
+.education-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-light);
+}
+
+.education-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+  gap: 1.5rem;
+}
+
+.education-institution {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.education-date {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.4rem 1rem;
+  background-color: rgba(79, 70, 229, 0.08);
+  color: var(--primary-color);
+  border-radius: 50px;
+  white-space: nowrap;
+  border: 1px solid rgba(79, 70, 229, 0.1);
+}
+
+.education-degree {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.education-metrics {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.925rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+}
+
+.education-metric-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.education-metric-value {
+  color: var(--secondary-color);
+  font-weight: 800;
+  background-color: rgba(14, 165, 233, 0.08);
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  border: 1px solid rgba(14, 165, 233, 0.1);
+}
+
+/* 
+   9. SKILLS GRID SECTION
+   Displays technology cards in a flexible CSS Grid that rearranges itself automatically.
+*/
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+}
+
+.skill-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.skill-icon-wrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-color);
+  color: var(--text-secondary);
+  transition: var(--transition-smooth);
+}
+
+.skill-icon-wrapper svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+  transition: var(--transition-smooth);
+}
+
+.skill-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.skill-level {
+  font-size: 0.725rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  background-color: rgba(71, 85, 105, 0.06);
+  color: var(--text-secondary);
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: var(--transition-smooth);
+}
+
+/* 
+   Skill-specific hover profiles
+   Dynamically recolors each card on hover based on actual tech brand guidelines.
+*/
+.skill-card:hover .skill-name {
+  color: var(--text-primary);
+}
+
+/* HTML: Orange Accent */
+.skill-card.html:hover { border-color: #E34F26; }
+.skill-card.html:hover .skill-icon-wrapper { background-color: #E34F26; color: #ffffff; }
+.skill-card.html:hover .skill-level { background-color: rgba(227, 79, 38, 0.1); color: #E34F26; }
+
+/* CSS: Blue Accent */
+.skill-card.css:hover { border-color: #1572B6; }
+.skill-card.css:hover .skill-icon-wrapper { background-color: #1572B6; color: #ffffff; }
+.skill-card.css:hover .skill-level { background-color: rgba(21, 114, 182, 0.1); color: #1572B6; }
+
+/* JS: Yellow Accent */
+.skill-card.javascript:hover { border-color: #EAB308; }
+.skill-card.javascript:hover .skill-icon-wrapper { background-color: #EAB308; color: #000000; }
+.skill-card.javascript:hover .skill-level { background-color: rgba(234, 179, 8, 0.1); color: #A16207; }
+
+/* React: Cyan Accent */
+.skill-card.react:hover { border-color: #61DAFB; }
+.skill-card.react:hover .skill-icon-wrapper { background-color: #20232A; color: #61DAFB; }
+.skill-card.react:hover .skill-level { background-color: rgba(97, 218, 251, 0.1); color: #0369A1; }
+
+/* Node: Green Accent */
+.skill-card.node:hover { border-color: #339933; }
+.skill-card.node:hover .skill-icon-wrapper { background-color: #339933; color: #ffffff; }
+.skill-card.node:hover .skill-level { background-color: rgba(51, 153, 51, 0.1); color: #339933; }
+
+/* MongoDB: Dark Green Accent */
+.skill-card.mongodb:hover { border-color: #47A248; }
+.skill-card.mongodb:hover .skill-icon-wrapper { background-color: #13aa52; color: #ffffff; }
+.skill-card.mongodb:hover .skill-level { background-color: rgba(71, 162, 72, 0.1); color: #47A248; }
+
+/* Python: Blue-Yellow Duo Accent */
+.skill-card.python:hover { border-color: #3776AB; }
+.skill-card.python:hover .skill-icon-wrapper { background-color: #3776AB; color: #ffd343; }
+.skill-card.python:hover .skill-level { background-color: rgba(55, 118, 171, 0.1); color: #3776AB; }
+
+/* Java: Red/Orange Accent */
+.skill-card.java:hover { border-color: #E76F51; }
+.skill-card.java:hover .skill-icon-wrapper { background-color: #007396; color: #F89820; }
+.skill-card.java:hover .skill-level { background-color: rgba(231, 111, 81, 0.1); color: #E76F51; }
+
+/* C++: Strong Blue Accent */
+.skill-card.cpp:hover { border-color: #00599C; }
+.skill-card.cpp:hover .skill-icon-wrapper { background-color: #00599C; color: #ffffff; }
+.skill-card.cpp:hover .skill-level { background-color: rgba(0, 89, 156, 0.1); color: #00599C; }
+
+/* AI/ML: Purple Magic Accent */
+.skill-card.aiml:hover { border-color: #8A2BE2; }
+.skill-card.aiml:hover .skill-icon-wrapper { background-color: #8A2BE2; color: #ffffff; }
+.skill-card.aiml:hover .skill-level { background-color: rgba(138, 43, 226, 0.1); color: #8A2BE2; }
+
+/* 
+   10. CONTACT SECTION & INTERACTIVE FORM
+   Divided container: interactive contacts on the left, fully-styled mock message box on the right.
+*/
+.contact-container {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3.5rem;
+  align-items: stretch;
+}
+
+.contact-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.contact-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+  text-decoration: none;
+  color: inherit;
+}
+
+.contact-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-light);
+}
+
+.contact-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(79, 70, 229, 0.05);
+  color: var(--primary-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: var(--transition-smooth);
+}
+
+.contact-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.contact-card:hover .contact-icon {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+.contact-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.contact-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  word-break: break-all;
+  line-height: 1.4;
+}
+
+/* Beautiful Professional Message Form Mockup */
+.contact-form-box {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-form-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contact-form-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.contact-form-desc {
+  font-size: 0.925rem;
+  color: var(--text-muted);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-main);
+  font-size: 0.925rem;
+  color: var(--text-primary);
+  background-color: var(--bg-color);
+  transition: var(--transition-smooth);
+}
+
+.form-input:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* 
+   11. FOOTER
+   Simple elegant footer block completing the bottom layout.
+*/
+footer {
+  border-top: 1px solid var(--border-color);
+  padding: 3rem 2rem;
+  background-color: var(--card-bg);
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.footer-copyright {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.footer-back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  transition: var(--transition-smooth);
+}
+
+.footer-back-to-top:hover {
+  color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.footer-back-to-top svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+
+/* 
+   12. MEDIA QUERIES (RESPONSIVENESS)
+   Guarantees standard sizing across Tablets and Smart Devices.
+*/
+
+/* --- TABLET BINDINGS (Max 968px) --- */
+@media (max-width: 968px) {
+  .hero-section {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 3.5rem;
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .hero-badge {
+    align-self: center;
+  }
+
+  .hero-title {
+    font-size: 2.75rem;
+  }
+
+  .hero-desc {
+    margin: 0 auto;
+  }
+
+  .hero-cta {
+    justify-content: center;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* --- MOBILE MENU INTERACTION BINDINGS (Max 768px) --- */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: flex; /* Hamburger becomes visible */
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    flex-direction: column;
+    gap: 0;
+    padding: 1rem 0;
+    box-shadow: var(--shadow-lg);
+    display: none; /* Collapsed by default */
+  }
+
+  .nav-links li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 1.15rem;
+    width: 100%;
+  }
+  
+  .nav-links a::after {
+    display: none; /* Hide hover underline style on mobile screens */
+  }
+
+  /* Checked Sibling Selector Hack to toggle menu display */
+  .menu-toggle:checked ~ .nav-links {
+    display: flex;
+  }
+
+  /* Animate Hamburgers into an "X" shape when active */
+  .menu-toggle:checked ~ .menu-icon span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  
+  .menu-toggle:checked ~ .menu-icon span:nth-child(2) {
+    opacity: 0;
+  }
+  
+  .menu-toggle:checked ~ .menu-icon span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .container {
+    padding: 4rem 1.5rem;
+  }
+
+  .section-title-wrapper {
+    margin-bottom: 3.5rem;
+  }
+
+  .section-title {
+    font-size: 1.85rem;
+  }
+}
+
+/* --- SMALL MOBILES (Max 600px) --- */
+@media (max-width: 600px) {
+  .hero-title {
+    font-size: 2.25rem;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .btn {
+    width: 100%; /* Buttons take full width for easier finger-clicks */
+  }
+
+  .profile-container {
+    width: 250px;
+    height: 250px;
+  }
+
+  .profile-img {
+    width: 210px;
+    height: 210px;
+    border-width: 6px;
+  }
+
+  .education-timeline {
+    padding-left: 1.5rem;
+  }
+
+  .education-dot {
+    left: -2.15rem;
+    width: 16px;
+    height: 16px;
+    border-width: 3px;
+    top: 0.35rem;
+  }
+
+  .education-card {
+    padding: 1.5rem;
+  }
+
+  .education-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .education-date {
+    align-self: flex-start;
+  }
+
+  .education-metrics {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+  }
+
+  .skill-card {
+    padding: 1.5rem 1rem;
+  }
+
+  .contact-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form-box {
+    padding: 1.75rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
